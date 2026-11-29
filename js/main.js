@@ -386,17 +386,52 @@
     Promise.race([fonts, new Promise((r) => setTimeout(r, 900))]).then(go);
   }
 
-  /* 1. Mapa: el país y su panel se iluminan a la vez */
+  /* 1. Mapa: se entra a cada país pulsándolo. Al pulsar, el mapa se acerca al país (transform del SVG,
+     en la tarjeta gráfica), los otros dos se apagan y después se abre su página. Con «reducir movimiento», directo. */
   function initMapa() {
     const mapa = $('.mapa');
     if (!mapa) return;
-    const pair = (k) => [$('.mapa__pais--' + k, mapa), $('.world--' + k)];
-    ['es', 'ma', 'ro'].forEach((k) => {
-      const [pais, panel] = pair(k);
-      if (!pais || !panel) return;
-      const on = () => { pais.classList.add('is-hot'); panel.classList.add('is-hot'); };
-      const off = () => { pais.classList.remove('is-hot'); panel.classList.remove('is-hot'); };
-      [pais, panel].forEach((el) => { el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off); });
+    const svg = $('.mapa__svg', mapa);
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let yendo = false;
+    $$('.mapa__pais', mapa).forEach((pais) => {
+      const on = () => pais.classList.add('is-hot');
+      const off = () => pais.classList.remove('is-hot');
+      pais.addEventListener('pointerenter', on); pais.addEventListener('pointerleave', off);
+      pais.addEventListener('focus', on); pais.addEventListener('blur', off);
+      pais.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        const href = pais.getAttribute('href');
+        if (quieto || yendo || !svg.animate) return;
+        e.preventDefault();
+        yendo = true;
+        // Centro del país en la caja del SVG: el acercamiento va hacia ahí
+        const b = pais.getBBox(), vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect();
+        const k = Math.min(r.width / vb.width, r.height / vb.height);
+        const ox = (r.width - vb.width * k) / 2, oy = (r.height - vb.height * k) / 2;
+        const cx = ox + (b.x + b.width / 2 - vb.x) * k, cy = oy + (b.y + b.height / 2 - vb.y) * k;
+        const z = Math.min(2.6, Math.max(1.6, (r.width * .55) / (b.width * k)));
+        const dx = r.width / 2 - cx * z, dy = r.height / 2 - cy * z;
+        mapa.classList.add('is-yendo');
+        pais.classList.add('is-elegido');
+        const anim = svg.animate([
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+          { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(' + z + ')', opacity: 1, offset: .8 },
+          { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(' + z + ')', opacity: 0 },
+        ], { duration: 640, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
+        let hecho = false;
+        const ir = () => { if (hecho) return; hecho = true; location.href = href; };
+        anim.onfinish = ir;
+        setTimeout(ir, 950);
+      });
+    });
+    // Al volver atrás (caché del navegador), el mapa aparece como estaba
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      yendo = false;
+      mapa.classList.remove('is-yendo');
+      $$('.mapa__pais', mapa).forEach((p) => p.classList.remove('is-elegido', 'is-hot'));
+      svg.getAnimations().forEach((a) => a.cancel());
     });
   }
 

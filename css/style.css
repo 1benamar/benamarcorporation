@@ -2419,3 +2419,30 @@ html[lang="fr"] .solo-idioma[data-l="fr"], html[lang="ro"] .solo-idioma[data-l="
   .services .svc .svc__more:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
   .services .svc .svc__more:hover span[aria-hidden] { background: var(--ink); color: var(--paper); translate: 2px 0; }
 }
+
+/* ═════════ Países: se entra pulsando el país en el mapa (29-11-2026) ═════════
+   Sin las tres fichas de debajo. Al pasar, el país se aviva y crece un poco; al pulsar, el mapa se acerca
+   a él y los otros dos se apagan (transform y opacidad, sin filtros de sombra). */
+.mapa__svg { transform-origin: 0 0; }
+.mapa__pais, .mapa__pais:focus, .mapa__pais:focus-visible, .mapa__pais:active { outline: none !important; box-shadow: none; -webkit-tap-highlight-color: transparent; }
+.mapa__svg { -webkit-tap-highlight-color: transparent; }
+.mapa__pais path, .js .mapa[data-reveal].is-in .mapa__pais path { filter: none; transform-box: fill-box; transform-origin: center; transition: fill .35s var(--ease-out), opacity .4s var(--ease-out), transform .45s var(--ease-out), stroke-width .3s; }
+.mapa__pais.is-hot path, .mapa__pais.is-hot path:is(*) { filter: none; transform: scale(1.04); }
+.mapa__pais--es.is-hot path { fill: #96382F; } .mapa__pais--ma.is-hot path { fill: #C25734; } .mapa__pais--ro.is-hot path { fill: #A36B22; }
+.mapa__pais:focus-visible path { stroke: var(--ink); stroke-width: 4; }
+.mapa.is-yendo .mapa__pais:not(.is-elegido) path, .mapa.is-yendo .mapa__ruta, .mapa.is-yendo .mapa__ciudad, .mapa.is-yendo .mapa__ondas { opacity: .12; transition: opacity .3s var(--ease-out); }
+.mapa.is-yendo { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .mapa__pais path, .js .mapa[data-reveal].is-in .mapa__pais path { transition: none; } .mapa__pais.is-hot path { transform: none; } }
+/* Al avivarse, el borde toma el mismo color que el relleno (sin raya interior entre Marruecos y el Sáhara) */
+.mapa__pais--es.is-hot path { stroke: #96382F; } .mapa__pais--ma.is-hot path { stroke: #C25734; } .mapa__pais--ro.is-hot path { stroke: #A36B22; }
+/* Fluidez del acercamiento: el mapa se prepara en su propia capa al acercar el ratón o el dedo, y los otros países
+   se apagan de golpe (un solo repintado); durante el acercamiento solo se mueve la capa, sin repintar */
+.mapa:hover .mapa__svg, .mapa:focus-within .mapa__svg, .mapa.is-yendo .mapa__svg { will-change: transform, opacity; }
+.mapa.is-yendo .mapa__pais:not(.is-elegido) path, .mapa.is-yendo .mapa__ruta, .mapa.is-yendo .mapa__ciudad, .mapa.is-yendo .mapa__ondas { transition: none; }
+.mapa.is-yendo .mapa__pais path { transition: none; }
+/* La máscara de bordes difuminados pasa al contenedor (quieto): con ella en el SVG, el acercamiento se recalculaba cada fotograma */
+.mapa__svg { -webkit-mask-image: none; mask-image: none; }
+.mapa { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 93%, transparent); mask-composite: intersect; }
+/* Bordes difuminados con dos degradados del color del papel por encima, sin máscara: el acercamiento no repinta nada */
+.mapa { -webkit-mask-image: none; mask-image: none; }
+.mapa::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(to right, var(--paper), rgba(245, 239, 230, 0) 6%, rgba(245, 239, 230, 0) 94%, var(--paper)), linear-gradient(to bottom, var(--paper), rgba(245, 239, 230, 0) 6%, rgba(245, 239, 230, 0) 92%, var(--paper)); }
