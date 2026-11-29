@@ -397,7 +397,9 @@
     $$('.mapa__pais', mapa).forEach((pais) => {
       const on = () => pais.classList.add('is-hot');
       const off = () => pais.classList.remove('is-hot');
-      pais.addEventListener('pointerenter', on); pais.addEventListener('pointerleave', off);
+      pais.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
+      pais.addEventListener('pointerleave', off);
+      pais.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') on(); }, { passive: true });
       pais.addEventListener('focus', on); pais.addEventListener('blur', off);
       pais.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
