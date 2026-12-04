@@ -2510,3 +2510,125 @@ html.menu-open .menu__foot { animation: menuEntra .5s var(--ease-out) .34s both;
 .menu a:focus:not(:focus-visible) { outline: none; }
 @media (prefers-reduced-motion: reduce) { html.menu-open .menu__nav a, html.menu-open .menu__foot { animation: none; } }
 .langs--menu button[aria-pressed="true"], .langs--menu a[aria-current] { color: var(--paper); text-decoration-color: var(--gold); }
+/* Filo de colores de la etiqueta del equipo: fijo, sin animación al aparecer (04-12-2026) */
+.js .team__card[data-reveal] .etiqueta__tri i, .js .team__card[data-reveal].is-in .etiqueta__tri i { scale: 1 1; transition: none; }
+
+/* Crédito de la foto de cada artículo (04-12-2026) */
+.art__fig { position: relative; }
+.art__cred { position: absolute; right: 12px; bottom: 10px; padding: 4px 9px; border-radius: 8px; background: rgba(30, 24, 19, .55); color: rgba(245, 239, 230, .9); font: 500 .72rem/1.3 var(--mono); }
+.art__cred a { color: inherit; }
+/* Equipo: los dos más centrados en la foto, con menos espacio a la izquierda (04-12-2026) */
+@media (min-width: 760px) { .team__foto img { scale: 1.3; transform-origin: 61% 88%; } .team__card:hover .team__foto img { scale: 1.34; } }
+
+/* ═════════ Formulario de una pregunta cada vez (04-12-2026) ═════════
+   Etiqueta arriba con una barra de cinco rayas; cada pregunta en grande, respuestas como fichas que se pulsan
+   (servicio y país pasan solas), y al final «Su solicitud está lista» con el resumen y el envío por email o WhatsApp. */
+.form--pasos { display: block; }
+.pasos__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; margin-bottom: var(--s5); border-bottom: 1px solid var(--line); }
+.pasos__tag { font: 500 .74rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.pasos__barra { display: flex; gap: 5px; }
+.pasos__barra i { width: 22px; height: 3px; border-radius: 2px; background: var(--line-2); transition: background-color .35s var(--ease-out); }
+.pasos__barra i.is-on { background: var(--ma); }
+.paso { margin: 0; padding: 0; border: 0; min-width: 0; }
+.js .form--pasos.is-pasos .paso:not(.is-on) { display: none; }
+.form--pasos:not(.is-pasos) .paso + .paso { margin-top: var(--s7); }
+.paso.is-entra { animation: pasoEntra .42s var(--ease-out) both; }
+@keyframes pasoEntra { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+.paso__q { display: block; padding: 0; font: 600 clamp(1.45rem, 1.15rem + 1vw, 1.95rem)/1.2 "Inter", -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.025em; color: var(--ink); outline: none; }
+.paso__q label { font: inherit; }
+.paso__h { margin-top: 8px; color: var(--ink-3); font-size: 1rem; }
+.paso__opts { margin-top: var(--s5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 14px 16px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; font-weight: 600; font-size: 1.02rem; transition: box-shadow .2s, background-color .2s, transform .15s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .flag { width: 30px; height: 20px; flex-shrink: 0; border-radius: 2px; }
+.opt__globo { display: grid; place-items: center; width: 30px; height: 20px; flex-shrink: 0; font-weight: 500; color: var(--ink-3); }
+.opt__t { flex: 1; }
+.opt__ok { width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-2); transition: background-color .2s, box-shadow .2s; }
+.opt:has(input:checked) { background: var(--sheet); box-shadow: inset 0 0 0 2px var(--ink); }
+.opt:has(input:checked) .opt__ok { background: var(--ma) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%2012.5l4%204%208-9%22%20fill%3D%22none%22%20stroke%3D%22%23F5EFE6%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 15px no-repeat; box-shadow: none; }
+.opt:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 3px rgba(169, 74, 43, .35); }
+.opt:active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) { .opt:hover { box-shadow: inset 0 0 0 1px var(--ink); } }
+.paso .field { margin-top: var(--s5); }
+.paso textarea { min-height: 110px; }
+.paso__campos { margin-top: var(--s5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.paso__campos .field { margin-top: 0; }
+.paso__nav { margin-top: var(--s5); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.paso__atras { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink-2); font: 600 .95rem/1 var(--f-text); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .paso__atras:hover { color: var(--ink); } }
+.paso--fin { text-align: left; }
+.paso__check { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 50%; background: var(--ma); color: var(--paper); }
+.paso__check svg { width: 24px; height: 24px; }
+.paso--fin.is-entra .paso__check { animation: checkEntra .5s var(--ease-out) .1s both; }
+@keyframes checkEntra { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.resumen { margin: var(--s5) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; border-top: 1px solid var(--line); }
+.resumen > div { padding: 12px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.resumen--full { grid-column: 1 / -1; }
+.resumen dt { font: 500 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.resumen dd { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+.paso--fin .form__end { margin-top: var(--s5); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.paso--fin .form__end .btn { width: 100%; justify-content: center; }
+.btn--wa { background: transparent; color: var(--ink); border: 1px solid var(--line-2); gap: 10px; }
+.btn--wa .ico { width: 20px; height: 20px; }
+@media (hover: hover) and (pointer: fine) { .btn--wa:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); } }
+.paso__editar { margin-top: 10px; }
+.form--pasos.is-done .paso__check { background: var(--ro); }
+@media (max-width: 599px) {
+  .paso__opts, .paso__campos, .resumen, .paso--fin .form__end { grid-template-columns: 1fr; }
+  .opt { min-height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) { .paso.is-entra, .paso--fin.is-entra .paso__check { animation: none; } }
+/* WhatsApp, botón secundario del resumen: contorno, sin la tecla de flecha */
+.paso--fin .form__end .btn--wa { background: transparent; color: var(--ink); border: 1px solid var(--line-2); padding: 0 20px; }
+.paso--fin .form__end .btn--wa::after { content: none; display: none; }
+@media (hover: hover) and (pointer: fine) { .paso--fin .form__end .btn--wa:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); } }
+.pasos__tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-width: 599px) { .pasos__barra i { width: 16px; } }
+
+/* ═════════ Formulario por pasos, versión 2 (04-12-2026) ═════════
+   Tarjeta en dos partes: a la izquierda un panel café con las cuatro preguntas (la actual en dorado, las hechas
+   con su check) y un acceso a WhatsApp; a la derecha la pregunta, con contador 01/04 y fichas con icono y explicación. */
+.contact__card:has(.form--pasos) { max-width: 1080px; padding: 0; overflow: hidden; border-radius: 18px; }
+.form--pasos { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.pasos__lado { display: flex; flex-direction: column; gap: 14px; padding: 40px 32px; background: var(--ink); color: var(--paper); }
+.pasos__lado-tag { font: 500 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.pasos__lado-h { font: 600 1.45rem/1.15 "Inter", -apple-system, sans-serif; letter-spacing: -0.025em; }
+.pasos__lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+.pasos__lista li { position: relative; display: flex; align-items: center; gap: 14px; padding: 11px 0; color: rgba(245, 239, 230, .55); font-weight: 600; transition: color .3s var(--ease-out); }
+.pasos__lista li + li::before { content: ""; position: absolute; left: 15px; top: -9px; height: 16px; width: 1px; background: rgba(245, 239, 230, .18); }
+.pasos__n { display: grid; place-items: center; width: 31px; height: 31px; flex-shrink: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(245, 239, 230, .25); font: 500 .74rem/1 var(--mono); transition: background-color .3s, color .3s, box-shadow .3s; }
+.pasos__lista li.is-on { color: var(--paper); }
+.pasos__lista li.is-on .pasos__n { background: var(--gold); color: var(--ink); box-shadow: none; }
+.pasos__lista li.is-hecho { color: rgba(245, 239, 230, .85); }
+.pasos__lista li.is-hecho .pasos__n { font-size: 0; background: var(--ma) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%2012.5l4%204%208-9%22%20fill%3D%22none%22%20stroke%3D%22%23F5EFE6%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 15px no-repeat; box-shadow: none; }
+.pasos__lado-p { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(245, 239, 230, .14); color: rgba(245, 239, 230, .72); font-size: .95rem; }
+.pasos__lado-wa { display: flex; align-items: center; gap: 10px; color: var(--paper); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+.pasos__lado-wa svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; color: var(--gold); }
+@media (hover: hover) and (pointer: fine) { .pasos__lado-wa:hover span { text-decoration: underline; text-underline-offset: 3px; } }
+.pasos__main { padding: 38px 44px 42px; min-width: 0; }
+.pasos__tag b { color: var(--ink); font-weight: 600; }
+.paso__q { font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.2rem); }
+/* Fichas con icono y explicación */
+.opt { align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px 14px 14px; background: var(--paper); }
+.opt__ico { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 11px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); transition: background-color .25s, color .25s, box-shadow .25s; }
+.opt__ico svg { width: 22px; height: 22px; }
+.opt__ico--flag .flag { width: 28px; height: 19px; border-radius: 2px; }
+.opt__ico--flag .opt__globo { width: auto; height: auto; font-size: 1.3rem; color: var(--ink-3); }
+.opt__tx { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.opt__t { font-weight: 700; font-size: 1.02rem; line-height: 1.2; }
+.opt__d { font-weight: 400; font-size: .88rem; line-height: 1.3; color: var(--ink-3); }
+.opt:has(input:checked) { background: rgba(169, 74, 43, .07); box-shadow: inset 0 0 0 2px var(--ma); }
+.opt:has(input:checked) .opt__ico { background: var(--ma); color: var(--paper); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .opt:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .opt:hover .opt__ico { color: var(--ink); }
+  .opt:has(input:checked):hover { box-shadow: inset 0 0 0 2px var(--ma); }
+}
+.paso__check { background: var(--ma); }
+@media (max-width: 899px) {
+  .form--pasos { grid-template-columns: 1fr; }
+  .pasos__lado { display: none; }
+  .pasos__main { padding: 26px 20px 28px; }
+}
+@media (max-width: 599px) { .opt { min-height: 68px; } }
+.paso__campos .field--check { flex-direction: row; justify-content: flex-start; align-items: center; text-align: left; gap: 10px; }

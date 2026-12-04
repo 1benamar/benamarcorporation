@@ -244,15 +244,15 @@
   function setWorld(w) {
     const ok = ['es', 'ma', 'ro'].includes(w);
     if (ok) root.dataset.world = w; else delete root.dataset.world;
-    const sel = $('#f-country');
-    if (sel && w && [...sel.options].some((o) => o.value === w)) sel.value = w;
+    const r = w && document.querySelector('input[name="country"][value="' + w + '"]');
+    if (r) r.checked = true;
   }
   function initWorlds() {
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[data-world]');
       if (a) setWorld(a.dataset.world);
     });
-    $('#f-country')?.addEventListener('change', (e) => setWorld(e.target.value));
+    $$('input[name="country"]').forEach((r) => r.addEventListener('change', () => setWorld(r.value)));
     const q = new URLSearchParams(location.search).get('pais');
     if (q) setWorld(q);
   }
@@ -281,48 +281,122 @@
   };
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+  /* Formulario de una pregunta cada vez (04-12-2026): servicio y país se eligen con un toque y pasan solos;
+     después el proyecto en una frase, los datos y un resumen «Su solicitud está lista» para enviar por email
+     (contact.php) o por WhatsApp con el mensaje ya escrito. Sin JavaScript se ven todas las preguntas a la vez. */
   function initForm() {
     const form = $('[data-form]');
     if (!form) return;
+    const pasos = $$('.paso', form);
+    if (!pasos.length) return;
+    const barra = $$('.pasos__barra i', form);
     const status = $('[data-status]', form);
     const fallback = $('[data-fallback]', form);
     const submit = $('button[type="submit"]', form);
-    const fields = ['name', 'email', 'country', 'service', 'message', 'consent'];
+    const waSend = $('[data-wa-send]', form);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const REQ = { 1: ['service'], 2: ['country'], 3: ['message'], 4: ['name', 'email', 'consent'] };
+    let cur = 1;
 
-    const check = (name) => {
+    const val = (name) => {
       const el = form.elements[name];
-      let ok = true;
-      if (el.type === 'checkbox') ok = el.checked;
-      else if (name === 'email') ok = EMAIL_RE.test(el.value.trim());
-      else ok = el.value.trim() !== '';
+      if (!el) return '';
+      if (el.type === 'checkbox') return el.checked ? 'on' : '';
+      return String(el.value || '').trim();
+    };
+    const okOf = (name) => (name === 'email' ? EMAIL_RE.test(val(name)) : val(name) !== '');
+    const mark = (name, ok) => {
+      const el = form.elements[name];
+      const list = el && el.length && !el.tagName ? [...el] : [el];
+      list.forEach((x) => x && x.setAttribute && x.setAttribute('aria-invalid', String(!ok)));
       const err = $('#e-' + name, form);
-      el.setAttribute('aria-invalid', String(!ok));
       if (err) { err.textContent = ok ? '' : T(MSG[name]); err.hidden = ok; }
       return ok;
     };
-    // Cada error se corrige en cuanto el campo vuelve a ser válido
-    fields.forEach((name) => {
-      const el = form.elements[name];
-      const ev = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
-      el.addEventListener(ev, () => { if (el.getAttribute('aria-invalid') === 'true') check(name); });
-    });
-    document.addEventListener('langchange', () => {
-      fields.forEach((name) => { if (form.elements[name].getAttribute('aria-invalid') === 'true') check(name); });
-    });
+    const check = (name) => mark(name, okOf(name));
+    const label = (name) => {
+      const c = form.querySelector('input[name="' + name + '"]:checked');
+      return c ? $('.opt__t', c.closest('label')).textContent.trim() : '';
+    };
 
-    const optText = (sel) => (sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '');
     const compose = () => {
-      const f = form.elements;
-      const who = f.name.value.trim() + (f.company.value.trim() ? ' (' + f.company.value.trim() + ')' : '');
+      const who = val('name') + (val('company') ? ' (' + val('company') + ')' : '');
       return [
         `${T(MSG.hi)} ${who}.`,
-        `${T(MSG.lCountry)}: ${optText(f.country)}`,
-        `${T(MSG.lService)}: ${optText(f.service)}`,
-        `Email: ${f.email.value.trim()}`,
+        `${T(MSG.lService)}: ${label('service')}`,
+        `${T(MSG.lCountry)}: ${label('country')}`,
+        `Email: ${val('email')}`,
         '',
-        f.message.value.trim()
+        val('message')
       ].join('\n');
     };
+    const resumen = () => {
+      const set = (k, v) => { const d = $('[data-r="' + k + '"]', form); if (d) d.textContent = v; };
+      set('service', label('service'));
+      set('country', label('country'));
+      set('message', val('message'));
+      set('who', [val('name') + (val('company') ? ' · ' + val('company') : ''), val('email')].filter(Boolean).join(' — '));
+      if (waSend) waSend.href = 'https://wa.me/34633712475?text=' + encodeURIComponent(compose());
+    };
+
+    const go = (n, foco = true) => {
+      cur = Math.max(1, Math.min(5, n));
+      form.dataset.paso = String(cur);
+      pasos.forEach((p) => {
+        const on = +p.dataset.paso === cur;
+        p.classList.toggle('is-on', on);
+        if (on && !reduce) { p.classList.remove('is-entra'); void p.offsetWidth; p.classList.add('is-entra'); }
+      });
+      barra.forEach((b, i) => b.classList.toggle('is-on', i < cur));
+      const num = $('[data-pasos-n]', form); if (num) num.textContent = cur < 5 ? '0' + cur : '04';
+      $$('[data-li]', form).forEach((li) => { const k = +li.dataset.li; li.classList.toggle('is-on', k === cur); li.classList.toggle('is-hecho', k < cur); });
+      if (cur === 5) resumen();
+      if (!foco) return;
+      const p = $('.paso.is-on', form);
+      const target = cur === 5 ? $('.paso__q', p)
+        : p.querySelector('input[type="radio"]:checked') || p.querySelector('input:not([type="radio"]):not([type="checkbox"]), textarea') || p.querySelector('input[type="radio"]');
+      if (target) setTimeout(() => target.focus({ preventScroll: true }), reduce ? 0 : 80);
+      const r = form.getBoundingClientRect();
+      if (r.top < 80 || r.top > innerHeight * .6) form.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const okPaso = (n) => {
+      const bad = (REQ[n] || []).filter((x) => !check(x));
+      if (!bad.length) return true;
+      const el = form.elements[bad[0]];
+      (el.length && !el.tagName ? el[0] : el).focus();
+      return false;
+    };
+
+    form.classList.add('is-pasos');
+    go(1, false);
+
+    // Servicio y país: al elegir, pasa sola a la siguiente pregunta
+    $$('input[type="radio"]', form).forEach((r) => r.addEventListener('change', () => {
+      mark(r.name, true);
+      const n = +r.closest('.paso').dataset.paso;
+      setTimeout(() => { if (cur === n) go(n + 1); }, reduce ? 0 : 240);
+    }));
+    // Pulsar la opción ya elegida también avanza (al volver atrás)
+    $$('.opt', form).forEach((o) => o.addEventListener('click', (e) => {
+      const r = $('input', o);
+      if (r.checked && e.target !== r) { const n = +o.closest('.paso').dataset.paso; setTimeout(() => { if (cur === n) go(n + 1); }, 60); }
+    }));
+    $$('[data-sig]', form).forEach((b) => b.addEventListener('click', () => { if (okPaso(cur)) go(cur + 1); }));
+    $$('[data-atras]', form).forEach((b) => b.addEventListener('click', () => go(cur - 1)));
+    $('[data-editar]', form)?.addEventListener('click', () => go(1));
+    ['name', 'email', 'message'].forEach((n) => form.elements[n].addEventListener('input', () => { if (form.elements[n].getAttribute('aria-invalid') === 'true') check(n); }));
+    form.elements.consent.addEventListener('change', () => check('consent'));
+    // Intro en un campo de texto: siguiente pregunta, no envío
+    form.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || cur >= 5 || e.target.tagName === 'TEXTAREA' || e.target.type === 'checkbox') return;
+      e.preventDefault();
+      if (okPaso(cur)) go(cur + 1);
+    });
+    document.addEventListener('langchange', () => {
+      if (cur === 5) resumen();
+      Object.values(REQ).flat().forEach((n) => { const el = form.elements[n]; const x = el && el.length && !el.tagName ? el[0] : el; if (x && x.getAttribute('aria-invalid') === 'true') check(n); });
+    });
+
     const showFallback = () => {
       const text = compose();
       $('[data-fb-wa]', fallback).href = 'https://wa.me/34633712475?text=' + encodeURIComponent(text);
@@ -330,36 +404,29 @@
       fallback.hidden = false;
       status.textContent = '';
       fallback.setAttribute('role', 'alert');
-      fallback.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      fallback.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
     };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (form.classList.contains('is-sending')) return;
-      const bad = fields.filter((n) => !check(n));
-      if (bad.length) { form.elements[bad[0]].focus(); return; }
-
+      for (const n of [1, 2, 3, 4]) { if (!(REQ[n].every(okOf))) { go(n); okPaso(n); return; } }
       fallback.hidden = true;
       form.classList.add('is-sending');
       submit.disabled = true;
       status.textContent = T(MSG.sending);
-
-      // El contact.php actual recibe name, email, company, service, message y consent:
-      // el país va también al principio del mensaje para que no se pierda.
+      // contact.php recibe name, email, company, service, message y consent: el país va al principio del mensaje
       const data = new FormData(form);
-      data.set('message', `[${T(MSG.lCountry)}: ${optText(form.elements.country)}]\n` + form.elements.message.value.trim());
-
+      data.set('message', `[${T(MSG.lCountry)}: ${label('country')}]\n` + val('message'));
       try {
         const res = await fetch(form.getAttribute('action') || 'contact.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         const json = await res.json();
         if (!res.ok || !json || !json.success) throw new Error('send');
-        const first = form.elements.name.value.trim().split(/\s+/)[0] || '';
-        const done = document.createElement('p');
-        done.className = 'form__done';
-        done.setAttribute('role', 'status');
-        done.textContent = MSG.done[lang()] ? MSG.done[lang()](first) : MSG.done.es(first);
-        $$('.field, .form__end', form).forEach((n) => { n.hidden = true; });
-        form.append(done);
+        const first = val('name').split(/\s+/)[0] || '';
+        const fin = $('.paso--fin', form);
+        $$('.resumen, .form__end, [data-editar], .paso__h', fin).forEach((n) => { n.hidden = true; });
+        $('.paso__q', fin).textContent = MSG.done[lang()] ? MSG.done[lang()](first) : MSG.done.es(first);
+        form.classList.add('is-done');
         status.textContent = '';
       } catch (_) {
         showFallback();
