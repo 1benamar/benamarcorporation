@@ -113,8 +113,9 @@ function smtp_send($user, $pass, $from, $toList, $rawSubject, $body, $headers) {
 }
 
 $sent = false;
-$credenciales = __DIR__ . '/.correo.php';
-if (is_file($credenciales)) {
+// Primero fuera de public_html (no se ve desde internet y el despliegue no lo toca); después al lado de este archivo
+$credenciales = is_file(dirname(__DIR__) . '/.correo.php') ? dirname(__DIR__) . '/.correo.php' : __DIR__ . '/.correo.php';
+if (@is_file($credenciales)) {
     $cfg = include $credenciales;
     if (is_array($cfg) && !empty($cfg['clave'])) {
         $sent = smtp_send($from, $cfg['clave'], $from, array_map('trim', explode(',', $to)), $encoded_subject, $body, $headers);
