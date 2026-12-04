@@ -370,6 +370,33 @@
     form.classList.add('is-pasos');
     go(1, false);
 
+    // WebMCP (navegadores con agentes): una herramienta que rellena la solicitud y la deja en el resumen.
+    // No envía nada sola: la persona revisa y pulsa «Enviar solicitud» o «Enviar por WhatsApp».
+    try {
+      const mc = navigator.modelContext;
+      if (mc && typeof mc.registerTool === 'function') {
+        const SERV = { web: 'Web corporativa', landing: 'Landing page', redes: 'Gestión de redes sociales', seo: 'Posicionamiento en Google', otro: 'No estoy seguro' };
+        mc.registerTool({
+          name: 'pedir_propuesta',
+          description: 'Rellena la solicitud de propuesta de BENAMAR (agencia de marketing digital en Barcelona) y la deja lista para que la persona la revise y la envíe.',
+          inputSchema: { type: 'object', properties: {
+            servicio: { type: 'string', enum: Object.keys(SERV), description: 'web, landing, redes, seo u otro' },
+            pais: { type: 'string', enum: ['es', 'ma', 'ro', 'otro'], description: 'España, Marruecos, Rumanía u otro' },
+            proyecto: { type: 'string', description: 'El proyecto en una frase' },
+            nombre: { type: 'string' }, email: { type: 'string' }, empresa: { type: 'string' },
+          }, required: ['servicio', 'pais', 'proyecto', 'nombre', 'email'] },
+          execute: async (a) => {
+            const pick = (n, v) => { const r = form.querySelector('input[name="' + n + '"][value="' + v + '"]'); if (r) r.checked = true; };
+            pick('service', SERV[a.servicio] || SERV.otro); pick('country', a.pais || 'otro');
+            form.elements.message.value = a.proyecto || ''; form.elements.name.value = a.nombre || '';
+            form.elements.email.value = a.email || ''; form.elements.company.value = a.empresa || '';
+            form.scrollIntoView({ block: 'start' }); go(4);
+            return { content: [{ type: 'text', text: 'Solicitud rellenada. La persona debe marcar la casilla de privacidad, revisar el resumen y pulsar «Enviar solicitud».' }] };
+          },
+        });
+      }
+    } catch (_) { /* sin WebMCP */ }
+
     // Servicio y país: al elegir, pasa sola a la siguiente pregunta
     $$('input[type="radio"]', form).forEach((r) => r.addEventListener('change', () => {
       mark(r.name, true);

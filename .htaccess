@@ -75,3 +75,22 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE application/javascript application/json
   AddOutputFilterByType DEFLATE image/svg+xml application/xml
 </IfModule>
+
+# Agentes de IA (04-12-2026): la portada en Markdown si la piden (Accept: text/markdown),
+# y cabecera Link hacia llms.txt y la versión Markdown.
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset utf-8 .md .txt
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^(index.html)?$ /index.md [L]
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "^index.(html|md)$">
+    Header append Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header append Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header append Vary "Accept"
+  </FilesMatch>
+</IfModule>

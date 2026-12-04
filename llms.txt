@@ -1,0 +1,39 @@
+# BENAMAR
+
+> Agencia de marketing digital con base en Barcelona: diseño web, landing pages, redes sociales y posicionamiento en Google para negocios de España, Marruecos y Rumanía. Precio cerrado antes de empezar, sin permanencia y siempre la misma persona al otro lado.
+
+Equipo: Mario y Sami, los dos socios. Idiomas de trabajo: español, catalán, inglés, francés, árabe y rumano.
+Contacto: contact@benamar.es · WhatsApp y teléfono +34 633 71 24 75 · todos los días de 8:00 a 21:00 (hora de España). Respuesta en menos de 24 horas.
+
+## Servicios
+- [Diseño web](https://benamar.es/diseno-web-barcelona.html): Su web corporativa, diseñada y programada desde cero: rápida en el móvil y a su nombre. Publicada en 1–2 semanas.
+- [Landing pages](https://benamar.es/landing-pages-barcelona.html): Una sola página con un objetivo: que el visitante pida, reserve o compre. Publicada en un plazo de un día a una semana.
+- [Gestión de redes sociales](https://benamar.es/gestion-redes-sociales-barcelona.html): Estrategia, contenido, publicación y comunidad, con un calendario que usted aprueba. Mes a mes, sin permanencia.
+- [Posicionamiento en Google (SEO)](https://benamar.es/posicionamiento-seo-barcelona.html): SEO técnico, de contenido y local para aparecer cuando le buscan, sin pagar por clic. 1–3 meses para búsquedas con competencia.
+
+## Países
+- [España](https://benamar.es/espana.html): base en Barcelona y reuniones en persona
+- [Marruecos](https://benamar.es/marruecos.html): webs en francés, árabe, español e inglés
+- [Rumanía](https://benamar.es/rumania.html): atención en rumano
+
+## Artículos
+- [Cuánto tarda en posicionarse una web en Google](https://benamar.es/articulos/cuanto-tarda-el-seo-en-dar-resultados.html)
+- [Landing page o web corporativa: cuál necesita su negocio](https://benamar.es/articulos/landing-page-o-web-corporativa.html)
+- [Por qué las redes de su negocio se quedan paradas](https://benamar.es/articulos/por-que-las-redes-de-su-negocio-se-quedan-paradas.html)
+- [Qué debe tener la web de una empresa para traer clientes](https://benamar.es/articulos/que-debe-tener-la-web-de-una-empresa.html)
+
+## Contacto y legal
+- [Contacto (formulario)](https://benamar.es/#contacto)
+- [Quiénes somos](https://benamar.es/#equipo)
+- [Aviso legal](https://benamar.es/aviso-legal.html)
+- [Política de privacidad](https://benamar.es/privacidad.html)
+
+## Otros idiomas
+- [Català](https://benamar.es/ca/)
+- [English](https://benamar.es/en/)
+- [Français](https://benamar.es/fr/)
+- [Română](https://benamar.es/ro/)
+
+## Optional
+- [Portada en Markdown](https://benamar.es/index.md)
+- [Sitemap](https://benamar.es/sitemap.xml)

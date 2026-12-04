@@ -1,4 +1,6 @@
+# Uso del contenido: buscadores y respuestas de IA sí; entrenar modelos de IA, no.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /tools/
 
