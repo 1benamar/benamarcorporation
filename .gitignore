@@ -10,3 +10,4 @@ skills-lock.json
 
 # Solicitudes que el correo del servidor no pudo enviar
 .solicitudes-no-enviadas.log
+.correo.php
