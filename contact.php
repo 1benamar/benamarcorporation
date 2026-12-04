@@ -39,7 +39,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 // Destino: el email de BENAMAR que recibe las solicitudes
-$to = 'benamarcorporation@gmail.com';
+$to = 'contact@benamar.es, benamarcorporation@gmail.com';
 $subject = 'Nueva solicitud web - ' . $service . ' (' . $name . ')';
 
 $body  = "Nombre: {$name}\n";
