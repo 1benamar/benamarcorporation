@@ -89,8 +89,8 @@ ErrorDocument 404 /404.html
 </IfModule>
 <IfModule mod_headers.c>
   <FilesMatch "^index.(html|md)$">
-    Header append Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
-    Header append Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header append Link '</llms.txt>; rel="describedby"; type="text/plain"'
+    Header append Link '</index.md>; rel="alternate"; type="text/markdown"'
     Header append Vary "Accept"
   </FilesMatch>
 </IfModule>
