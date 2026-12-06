@@ -33,7 +33,7 @@
   --maxw: 1320px;
   --gutter: clamp(20px, 4vw, 56px);
   --hdr: 76px;
-  --sec: clamp(80px, 9vw, 140px);
+  --sec: clamp(64px, 7vw, 104px);
   --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
   --r: 2px;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
@@ -894,7 +894,7 @@ h3 { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.02em; }
 .form__group legend { font-weight: 500; letter-spacing: -0.02em; }
 
 /* ═════════ Subpáginas de país: la foto de su ciudad y los datos en fichas (15-11-2026) ═════════ */
-.country--page { padding-bottom: clamp(140px, 17vw, 250px); }
+.country--page { padding-bottom: clamp(120px, 11.5vw, 175px); }
 .country--page .country__grid { gap: var(--s5); }
 .country--page .country__lead { font-size: clamp(1.35rem, 1.05rem + 1vw, 2rem); line-height: 1.3; opacity: .92; }
 .city { position: relative; margin-top: calc(-1 * clamp(110px, 14vw, 210px)); }
@@ -2705,3 +2705,20 @@ main:has(.country--ro) .pais-about { --pa: var(--ro); --flag: linear-gradient(90
   .pais-about .srv-about__txt p:not(:first-child)::after { top: 29px; left: 50px; right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .pais-about .srv-about__txt p { transition: none; } }
+
+/* ═════════ Menos aire sobrante en móvil (06-12-2026) ═════════ */
+@media (max-width: 759px) {
+  .svc-strip__grid { gap: 12px; }
+  .svc-card { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: start; padding: 18px 18px 20px; }
+  .svc-card .svc__ico { width: 56px; height: 46px; grid-row: span 2; }
+  .svc-card h3 { margin-bottom: 4px; }
+  .srv-sec.pais-about { padding-block: clamp(40px, 9vw, 56px); }
+  .pais-about .srv-about__grid { gap: 22px; }
+  .pais-about .srv-about__txt { gap: 12px; }
+  .pais-about .srv-about__txt p:not(:first-child) { padding: 18px 18px 20px; }
+  .pais-about .srv-about__txt p:not(:first-child)::before { margin-bottom: 10px; }
+  .pais-about .srv-about__txt p:not(:first-child)::after { top: 27px; }
+  .srv-faq__grid { gap: var(--s5); }
+  .country--page { padding-block: clamp(28px, 7vw, 44px); min-height: 0; }
+  .country--page { padding-bottom: 112px; }
+}
