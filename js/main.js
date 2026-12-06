@@ -449,6 +449,7 @@
         const res = await fetch(form.getAttribute('action') || 'contact.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         const json = await res.json();
         if (!res.ok || !json || !json.success) throw new Error('send');
+        document.dispatchEvent(new CustomEvent('benamar:enviado'));
         const first = val('name').split(/\s+/)[0] || '';
         const fin = $('.paso--fin', form);
         $$('.resumen, .form__end, [data-editar], .paso__h', fin).forEach((n) => { n.hidden = true; });
@@ -852,4 +853,38 @@
     if (y) y.textContent = String(new Date().getFullYear());
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* Contador de contactos sin cookies ni almacenamiento: se añade al final de main.js.
+   El formulario avisa con el evento «benamar:enviado» cuando el envío sale bien. */
+(() => {
+  const fuente = () => {
+    if (!document.referrer) return 'directo';
+    let h = '';
+    try { h = new URL(document.referrer).hostname; } catch (_) { return 'otra'; }
+    if (h === location.hostname) return 'interno';
+    if (/(^|\.)google\./.test(h)) return 'google';
+    if (/(^|\.)(bing|duckduckgo|yahoo|ecosia)\./.test(h)) return 'buscador';
+    if (/(^|\.)(instagram|facebook|tiktok|linkedin)\.com$|^t\.co$/.test(h)) return 'redes';
+    return 'otra';
+  };
+  const contar = (e) => {
+    if (!navigator.sendBeacon) return;
+    navigator.sendBeacon('/evento.php', new URLSearchParams({
+      e,
+      p: location.pathname,
+      l: document.documentElement.lang,
+      o: fuente(),
+      c: new URLSearchParams(location.search).get('utm_source') || ''
+    }));
+  };
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href.startsWith('https://wa.me/')) contar('whatsapp');
+    else if (href.startsWith('tel:')) contar('telefono');
+    else if (href.startsWith('mailto:')) contar('email');
+  }, true);
+  document.addEventListener('benamar:enviado', () => contar('formulario'));
 })();
