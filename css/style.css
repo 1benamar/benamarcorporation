@@ -2729,3 +2729,18 @@ main:has(.country--ro) .pais-about { --pa: var(--ro); --flag: linear-gradient(90
   .art-card img { aspect-ratio: 16 / 9; }
   .art-card__t { gap: 8px; padding: 18px 20px 20px; }
 }
+
+/* ═════════ Móvil: zonas de toque y etiquetas legibles (06-12-2026) ═════════ */
+@media (max-width: 759px) {
+  .ftr a { min-height: 44px; display: inline-flex; align-items: center; }
+  .ftr__cols li, .ftr__cols > div > a { min-height: 40px; }
+  .team__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .srv-faq summary, .country__lead { min-height: 0; }
+  .srv-n, .stats__k, .figures__k { font-size: max(12px, .75rem); }
+  .art-card__cat { font-size: .8rem; }
+}
+@media (max-width: 759px) {
+  .srv-back { display: inline-flex; align-items: center; min-height: 44px; }
+  .srv-otros__t { font-size: .8125rem; }
+  dt[data-i18n^="lbl_"] { font-size: max(12px, .75rem); }
+}
