@@ -2721,3 +2721,11 @@ main:has(.country--ro) .pais-about { --pa: var(--ro); --flag: linear-gradient(90
   .srv-faq__grid { gap: var(--s5); }
   .country--page { min-height: 0; }
 }
+
+/* ═════════ Artículos en móvil: menos aire (06-12-2026) ═════════ */
+@media (max-width: 759px) {
+  .art--idx { padding-top: calc(var(--hdr) + 22px); padding-bottom: 48px; }
+  .art-grid--idx { gap: 14px; margin-top: var(--s6); }
+  .art-card img { aspect-ratio: 16 / 9; }
+  .art-card__t { gap: 8px; padding: 18px 20px 20px; }
+}
