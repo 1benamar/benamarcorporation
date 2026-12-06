@@ -39,7 +39,7 @@ if (!preg_match('#^[a-z0-9_-]{0,30}$#D', $campana)) {
     $campana = '';
 }
 
-$archivo = __DIR__ . '/.eventos.csv';
+$archivo = dirname(__DIR__) . '/.eventos.csv'; // fuera de public_html: el despliegue no lo toca
 
 // Tope de tamaño para que nadie pueda llenar el disco a base de avisos falsos.
 if (@filesize($archivo) > 5 * 1024 * 1024) {
