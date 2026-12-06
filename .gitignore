@@ -11,3 +11,5 @@ skills-lock.json
 # Solicitudes que el correo del servidor no pudo enviar
 .solicitudes-no-enviadas.log
 .correo.php
+# Registro de contactos (datos del contador): solo en el servidor
+.eventos.csv
