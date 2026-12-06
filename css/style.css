@@ -2632,3 +2632,76 @@ html.menu-open .menu__foot { animation: menuEntra .5s var(--ease-out) .34s both;
 }
 @media (max-width: 599px) { .opt { min-height: 68px; } }
 .paso__campos .field--check { flex-direction: row; justify-content: flex-start; align-items: center; text-align: left; gap: 10px; }
+
+/* ═════════ Preguntas frecuentes centradas (06-12-2026) ═════════
+   En las páginas de servicio y de país: título centrado con una etiqueta «FAQ», y cada pregunta en una ficha
+   con su número en terracota y un botón redondo que gira al abrirse. */
+.srv-faq__grid { grid-template-columns: 1fr; max-width: 860px; margin-inline: auto; gap: var(--s7); }
+.srv-faq__grid .srv-head, .srv-faq__grid .srv-head--izq { text-align: center; margin: 0 auto; max-width: 640px; }
+.srv-faq__grid .srv-head::before {
+  content: "FAQ"; display: inline-block; margin-bottom: 18px; padding: 7px 14px 6px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-2); font: 500 .72rem/1 var(--mono); letter-spacing: .14em; color: var(--es);
+}
+.srv-faq__grid .srv-head h2 { font-size: var(--h2); line-height: 1.04; letter-spacing: -0.035em; }
+.srv-faq__grid .srv-head p { margin-inline: auto; }
+.srv-faq { counter-reset: faq; display: grid; gap: 12px; }
+.srv-faq details, .srv-faq details:last-child {
+  counter-increment: faq; border: 0; border-radius: 14px; background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s var(--ease-out), transform .3s var(--ease-out);
+}
+.srv-faq summary { justify-content: flex-start; align-items: center; gap: 18px; padding: 20px 20px 20px 24px; font-size: 1.08rem; line-height: 1.35; }
+.srv-faq summary::before { content: counter(faq, decimal-leading-zero); flex-shrink: 0; font: 500 .78rem/1 var(--mono); letter-spacing: .04em; color: var(--ma); }
+.srv-faq summary::after {
+  content: "+"; display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; margin-left: auto;
+  border-radius: 50%; background: var(--paper-2); color: var(--ink); font: 400 1.25rem/1 "Inter", sans-serif;
+  transition: rotate .35s var(--ease-out), background-color .3s, color .3s;
+}
+.srv-faq details[open] { box-shadow: inset 0 0 0 1px var(--line-2), 0 22px 40px -30px rgba(30, 20, 12, .5); }
+.srv-faq details[open] summary::after { rotate: 45deg; background: var(--ma); color: var(--paper); }
+.srv-faq details p { padding: 0 24px 24px 61px; max-width: none; line-height: 1.7; animation: faqAbre .35s var(--ease-out); }
+@keyframes faqAbre { from { opacity: 0; transform: translate3d(0, -4px, 0); } to { opacity: 1; transform: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .srv-faq details:not([open]):hover { box-shadow: inset 0 0 0 1px var(--line-2); transform: translateY(-1px); }
+  .srv-faq details:not([open]):hover summary::after { background: var(--ink); color: var(--paper); }
+}
+@media (max-width: 599px) {
+  .srv-faq summary { gap: 12px; padding: 16px 14px 16px 16px; font-size: 1rem; }
+  .srv-faq summary::after { width: 32px; height: 32px; }
+  .srv-faq__grid .srv-head h2 { font-size: clamp(2rem, 9.4vw, 2.6rem); }
+  .srv-faq details p { padding: 0 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .srv-faq details p { animation: none; } .srv-faq summary::after { transition: none; } }
+
+/* ═════════ Información del país centrada (06-12-2026) ═════════
+   Título centrado con una franja de la bandera, el primer párrafo como entradilla y el resto en fichas numeradas. */
+main:has(.country--es) .pais-about { --pa: var(--es); --flag: linear-gradient(90deg, #AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75%); }
+main:has(.country--ma) .pais-about { --pa: var(--ma); --flag: linear-gradient(90deg, #C1272D 0 72%, #006233 72%); }
+main:has(.country--ro) .pais-about { --pa: var(--ro); --flag: linear-gradient(90deg, #002B7F 0 33.4%, #FCD116 33.4% 66.6%, #CE1126 66.6%); }
+.pais-about { background: var(--paper-2); }
+.srv-sec.pais-about + .srv-sec { padding-top: clamp(56px, 7vw, 112px); }
+.pais-about .srv-about__grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: clamp(22px, 3vw, 36px); }
+.pais-about .srv-lead { max-width: 20ch; font-size: var(--h2); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+.pais-about .srv-lead::before { content: ""; display: block; width: 64px; height: 6px; margin: 0 auto 26px; border-radius: 3px; background: var(--flag, var(--ma)); }
+.pais-about .srv-about__txt { counter-reset: pa; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 1140px; text-align: left; }
+.pais-about .srv-about__txt p + p { margin-top: 0; }
+.pais-about .srv-about__txt p:first-child { grid-column: 1 / -1; justify-self: center; max-width: 60ch; margin-bottom: clamp(16px, 2.5vw, 32px); text-align: center; text-wrap: pretty; font-size: clamp(1.12rem, 1rem + .45vw, 1.36rem); line-height: 1.6; color: var(--ink); }
+.pais-about .srv-about__txt p:not(:first-child) {
+  counter-increment: pa; position: relative; padding: 26px 26px 28px; border-radius: 18px; background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -34px rgba(30, 20, 12, .5); font-size: 1rem; line-height: 1.68;
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.pais-about .srv-about__txt p:not(:first-child)::before {
+  content: counter(pa, decimal-leading-zero); display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  font: 500 .78rem/1 var(--mono); letter-spacing: .06em; color: var(--pa, var(--ma));
+}
+.pais-about .srv-about__txt p:not(:first-child)::after { content: ""; position: absolute; top: 33px; left: 56px; right: 26px; height: 1px; background: var(--line); }
+@media (hover: hover) and (pointer: fine) {
+  .pais-about .srv-about__txt p:not(:first-child):hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--line-2), 0 26px 44px -30px rgba(30, 20, 12, .5); }
+}
+@media (max-width: 899px) { .pais-about .srv-about__txt { grid-template-columns: 1fr; max-width: 620px; } }
+@media (max-width: 599px) {
+  .pais-about .srv-lead { font-size: clamp(1.9rem, 8.6vw, 2.5rem); }
+  .pais-about .srv-about__txt p:not(:first-child) { padding: 22px 20px 22px; }
+  .pais-about .srv-about__txt p:not(:first-child)::after { top: 29px; left: 50px; right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .pais-about .srv-about__txt p { transition: none; } }
