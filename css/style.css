@@ -2828,3 +2828,33 @@ main:has(.country--ro) .pais-about { --pa: var(--ro); --flag: linear-gradient(90
   .art__body ul > li::before { left: 16px; }
   .art__body blockquote { padding: 22px 22px; font-size: 1.1rem; }
 }
+
+/* ═════════ Texto de presentación de cada servicio (06-12-2026) ═════════
+   Entradilla a la izquierda con franja del color del servicio (fija al bajar en escritorio);
+   los párrafos, en una lista numerada con separadores. */
+main:has(.srv-hero.srv--es) .srv-about { --sc: var(--es); }
+main:has(.srv-hero.srv--ma) .srv-about { --sc: var(--ma); }
+main:has(.srv-hero.srv--ro) .srv-about { --sc: var(--ro); }
+main:has(.srv-hero.srv--umber) .srv-about { --sc: var(--umber); }
+.srv-about:not(.pais-about) .srv-about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; gap: clamp(40px, 7vw, 120px); }
+.srv-about:not(.pais-about) .srv-lead {
+  position: sticky; top: calc(var(--hdr) + 32px); padding: 34px 0 0; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.15rem);
+  line-height: 1.22; letter-spacing: -0.025em; text-wrap: pretty; color: var(--ink);
+}
+.srv-about:not(.pais-about) .srv-lead::before { content: ""; position: absolute; top: 0; left: 0; width: 56px; height: 5px; border-radius: 3px; background: var(--sc, var(--ma)); }
+.srv-about:not(.pais-about) .srv-about__txt { counter-reset: st; border-top: 1px solid var(--line-2); }
+.srv-about:not(.pais-about) .srv-about__txt p {
+  counter-increment: st; display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; margin: 0;
+  padding: 26px 0; border-bottom: 1px solid var(--line-2); font-size: 1.08rem; line-height: 1.72; color: var(--ink-2);
+}
+.srv-about:not(.pais-about) .srv-about__txt p::before { content: counter(st, decimal-leading-zero); padding-top: .42em; font: 500 .8rem/1 var(--mono); letter-spacing: .06em; color: var(--sc, var(--ma)); }
+.srv-about:not(.pais-about) .srv-about__txt p:first-child { font-size: 1.16rem; color: var(--ink); }
+@media (max-width: 899px) {
+  .srv-about:not(.pais-about) .srv-about__grid { grid-template-columns: 1fr; gap: 32px; }
+  .srv-about:not(.pais-about) .srv-lead { position: relative; top: auto; }
+}
+@media (max-width: 599px) {
+  .srv-about:not(.pais-about) .srv-lead { padding-top: 26px; font-size: 1.4rem; }
+  .srv-about:not(.pais-about) .srv-about__txt p { grid-template-columns: 38px 1fr; padding: 20px 0; font-size: 1rem; }
+  .srv-about:not(.pais-about) .srv-about__txt p:first-child { font-size: 1.05rem; }
+}
