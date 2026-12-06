@@ -2889,3 +2889,33 @@ main:has(.srv-hero.srv--umber) .srv-quien { --sc: var(--umber); }
   .srv-quien__grid dt { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) { .srv-quien__grid > div { transition: none; } }
+
+/* ═════════ Artículos: bloque «¿Le ayudamos con esto?» y cita (06-12-2026) ═════════
+   El bloque del servicio gana anchura, profundidad y los botones a la derecha; la cita pasa a tarjeta clara
+   con comillas grandes para no repetir el mismo bloque de color dos veces seguidas. */
+.art__srv {
+  position: relative; overflow: hidden; isolation: isolate; max-width: 66ch; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 22px 40px; margin-top: clamp(56px, 7vw, 88px); padding: clamp(30px, 4vw, 44px);
+  border-radius: 22px; background: radial-gradient(130% 150% at 100% 0%, rgba(255, 255, 255, .16), transparent 55%), var(--c);
+  box-shadow: 0 34px 56px -40px var(--c), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.art__srv::after { content: ""; position: absolute; z-index: -1; right: -70px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; border: 34px solid rgba(255, 255, 255, .07); }
+.art__srv .srv-tag { grid-column: 1; margin: 0; }
+.art__srv-h { grid-column: 1; margin-top: 0; font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.4rem); }
+.art__srv-cta { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; flex-direction: column; align-items: stretch; gap: 14px; }
+.art__srv-cta .btn { justify-content: center; }
+.art__srv-link { text-align: center; }
+.art__body blockquote {
+  position: relative; margin: 2.4em 0; padding: 30px 32px 30px 72px; border-radius: 18px; background: var(--sheet); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line), inset 4px 0 0 var(--ma), 0 22px 40px -36px rgba(30, 20, 12, .5); font-size: 1.28rem; line-height: 1.48; letter-spacing: -0.01em;
+}
+.art__body blockquote::before { content: "“"; position: absolute; left: 24px; top: 14px; font: 600 3.6rem/1 Georgia, "Times New Roman", serif; color: var(--ma); }
+@media (max-width: 759px) {
+  .art__srv { grid-template-columns: 1fr; padding: 26px 22px; }
+  .art__srv-cta { grid-column: 1; grid-row: auto; align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  .art__srv::after { width: 180px; height: 180px; right: -60px; bottom: -70px; border-width: 24px; }
+  .art__body blockquote { padding: 24px 20px 24px 54px; font-size: 1.1rem; }
+  .art__body blockquote::before { left: 16px; top: 12px; font-size: 2.8rem; }
+}
+.art__srv { font-size: 1.1rem; }
+@media (max-width: 759px) { .art__srv { font-size: 1.02rem; } }
