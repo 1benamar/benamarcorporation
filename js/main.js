@@ -757,16 +757,20 @@
       const c = i === 0 ? '#F5EFE6' : `rgb(${Math.round(lerp(214, 92, t))},${Math.round(lerp(170, 60, t))},${Math.round(lerp(104, 36, t))})`;
       return `<svg viewBox="0 0 32 32" style="--z:${i};color:${c}" aria-hidden="true">${cosa}</svg>`;
     };
-    const marca = document.createElement('div');
-    marca.className = 'marca3d';
-    marca.setAttribute('aria-hidden', 'true');
+    // El hueco ya viene en el HTML (así el titular no salta al aparecer la [B]); si no está, se crea.
+    let marca = $('.marca3d', copia);
+    if (!marca) {
+      marca = document.createElement('div');
+      marca.className = 'marca3d';
+      marca.setAttribute('aria-hidden', 'true');
+      copia.insertBefore(marca, titulo);
+    }
     let html = '<div class="marca3d__giro"><div class="marca3d__esq">';
     for (let i = N - 1; i >= 0; i--) html += capa(i, `<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${esq}</g>`);
     html += '</div><div class="marca3d__b">';
     for (let i = N - 1; i >= 0; i--) html += capa(i, '<text x="16" y="22" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-weight="800" font-size="17" fill="currentColor">B</text>');
     html += '</div></div>';
     marca.innerHTML = html;
-    copia.insertBefore(marca, titulo);
     // Mientras la [B] grande se ve, la barra no repite el logo (solo en escritorio, por CSS)
     if ('IntersectionObserver' in window) new IntersectionObserver((en) => root.classList.toggle('en-portada', en[0].isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(marca);
     const giro = $('.marca3d__giro', marca);
