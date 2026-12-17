@@ -336,7 +336,7 @@
       set('country', label('country'));
       set('message', val('message'));
       set('who', [val('name') + (val('company') ? ' · ' + val('company') : ''), val('email')].filter(Boolean).join(' — '));
-      if (waSend) waSend.href = 'https://wa.me/34633712475?text=' + encodeURIComponent(compose());
+      if (waSend) waSend.href = 'https://wa.me/34613441239?text=' + encodeURIComponent(compose());
     };
 
     const go = (n, foco = true) => {
@@ -426,7 +426,7 @@
 
     const showFallback = () => {
       const text = compose();
-      $('[data-fb-wa]', fallback).href = 'https://wa.me/34633712475?text=' + encodeURIComponent(text);
+      $('[data-fb-wa]', fallback).href = 'https://wa.me/34613441239?text=' + encodeURIComponent(text);
       $('[data-fb-mail]', fallback).href = 'mailto:contact@benamar.es?subject=' + encodeURIComponent(T(MSG.subject)) + '&body=' + encodeURIComponent(text);
       fallback.hidden = false;
       status.textContent = '';
