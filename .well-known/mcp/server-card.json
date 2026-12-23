@@ -1,0 +1,18 @@
+{
+  "name": "benamar",
+  "title": "BENAMAR",
+  "version": "1.0.0",
+  "description": "Servidor MCP de BENAMAR, agencia de marketing digital en Barcelona: servicios, contacto y preparación de solicitudes de propuesta. Solo lectura, no envía nada.",
+  "serverInfo": { "name": "benamar", "title": "BENAMAR", "version": "1.0.0" },
+  "protocolVersion": "2025-11-25",
+  "endpoint": "https://benamar.es/mcp.php",
+  "transport": { "type": "streamable-http", "endpoint": "https://benamar.es/mcp.php" },
+  "authentication": { "required": false },
+  "capabilities": { "tools": {} },
+  "tools": [
+    { "name": "ver_servicios", "description": "Servicios de BENAMAR con su plazo y su página." },
+    { "name": "ver_contacto", "description": "Email, WhatsApp, teléfono, horario e idiomas." },
+    { "name": "preparar_solicitud", "description": "Redacta una solicitud y devuelve enlaces de WhatsApp y email para que la persona la envíe." }
+  ],
+  "homepage": "https://benamar.es/"
+}

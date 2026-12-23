@@ -35,6 +35,6 @@ Detrás de BENAMAR hay una historia, una idea y dos personas: Mario y Sami, soci
 - Email: contact@benamar.es
 - WhatsApp y teléfono: +34 613 44 12 39
 - Horario: todos los días, de 8:00 a 21:00 (hora de España). Respondemos en menos de 24 horas.
-- Formulario: https://benamar.es/#contacto
+- Formulario: https://benamar.es/contacto.html
 
 [Aviso legal](https://benamar.es/aviso-legal.html) · [Privacidad](https://benamar.es/privacidad.html)

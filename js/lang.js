@@ -6,7 +6,7 @@
   const FR_SVC = 'https://benamar.es/fr/';
 
   window.I18N_EN = {
-    _title: 'Digital marketing agency in Barcelona · BENAMAR', nav_articles: 'Articles', art_href: 'https://benamar.es/en/articles/',
+    _title: 'Digital marketing agency in Barcelona · BENAMAR', tl_about: 'About us: Mario and Sami · BENAMAR', dl_about: 'BENAMAR is the digital marketing agency run by Mario and Sami, two partners based in Barcelona. Meet the team and see how we work.', tl_contacto: 'Contact and proposals · BENAMAR', dl_contacto: 'Contact BENAMAR by WhatsApp, phone, email or form. We reply in under 24 hours with a concrete proposal.', nav_articles: 'Articles', art_href: 'https://benamar.es/en/articles/',
     _desc: 'Digital marketing agency in Barcelona: web design, landing pages, social media and SEO for businesses in Spain, Morocco and Romania. Fixed price.',
     skip: 'Skip to content',
     nav_label: 'Main',
@@ -149,7 +149,7 @@
   };
 
   window.I18N_FR = {
-    _title: 'Agence de marketing digital à Barcelone · BENAMAR', nav_articles: 'Articles', art_href: 'https://benamar.es/fr/articles/',
+    _title: 'Agence de marketing digital à Barcelone · BENAMAR', tl_about: 'Qui sommes-nous : Mario et Sami · BENAMAR', dl_about: 'BENAMAR est l’agence de marketing digital de Mario et Sami, deux associés basés à Barcelone. Découvrez l’équipe et notre façon de travailler.', tl_contacto: 'Contact et propositions · BENAMAR', dl_contacto: 'Contactez BENAMAR par WhatsApp, téléphone, e-mail ou formulaire. Nous vous répondons en moins de 24 heures avec une proposition concrète.', nav_articles: 'Articles', art_href: 'https://benamar.es/fr/articles/',
     _desc: 'Agence de marketing digital à Barcelone : sites web, landing pages, réseaux sociaux et SEO pour l’Espagne, le Maroc et la Roumanie. Prix fixe.',
     skip: 'Aller au contenu',
     nav_label: 'Principale',
@@ -292,7 +292,7 @@
   };
 
   window.I18N_RO = {
-    _title: 'Agenție de marketing digital în Barcelona · BENAMAR', nav_articles: 'Articole', art_href: 'https://benamar.es/en/articles/',
+    _title: 'Agenție de marketing digital în Barcelona · BENAMAR', tl_about: 'Despre noi: Mario și Sami · BENAMAR', dl_about: 'BENAMAR este agenția de marketing digital a lui Mario și Sami, doi asociați cu baza în Barcelona. Cunoașteți echipa și modul nostru de lucru.', tl_contacto: 'Contact și propuneri · BENAMAR', dl_contacto: 'Contactați BENAMAR pe WhatsApp, telefon, email sau prin formular. Vă răspundem în mai puțin de 24 de ore cu o propunere concretă.', nav_articles: 'Articole', art_href: 'https://benamar.es/en/articles/',
     _desc: 'Agenție de marketing digital în Barcelona: site-uri, landing page-uri, rețele sociale și SEO pentru Spania, Maroc și România. Preț fix.',
     skip: 'Sari la conținut',
     nav_label: 'Principal',
@@ -437,7 +437,7 @@
 
 // Català (tractament de «vostè», com l’«usted» del castellà)
 window.I18N_CA = {
-  _title: 'Agència de màrqueting digital a Barcelona · BENAMAR', nav_articles: 'Articles', art_href: 'articulos/',
+  _title: 'Agència de màrqueting digital a Barcelona · BENAMAR', tl_about: 'Qui som: Mario i Sami · BENAMAR', dl_about: 'BENAMAR és l’agència de màrqueting digital de Mario i Sami, dos socis amb base a Barcelona. Conegui l’equip i com treballem.', tl_contacto: 'Contacte i propostes · BENAMAR', dl_contacto: 'Contacti amb BENAMAR per WhatsApp, telèfon, correu o formulari. Li responem en menys de 24 hores amb una proposta concreta.', nav_articles: 'Articles', art_href: 'articulos/',
   _desc: 'Agència de màrqueting digital a Barcelona: webs, landing pages, xarxes socials i SEO per a negocis d’Espanya, el Marroc i Romania. Preu tancat.',
   skip: 'Salta al contingut',
   nav_label: 'Principal',

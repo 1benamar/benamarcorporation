@@ -23,8 +23,8 @@ Contacto: contact@benamar.es · WhatsApp y teléfono +34 613 44 12 39 · todos l
 - [Qué debe tener la web de una empresa para traer clientes](https://benamar.es/articulos/que-debe-tener-la-web-de-una-empresa.html)
 
 ## Contacto y legal
-- [Contacto (formulario)](https://benamar.es/#contacto)
-- [Quiénes somos](https://benamar.es/#equipo)
+- [Contacto (formulario)](https://benamar.es/contacto.html)
+- [Quiénes somos](https://benamar.es/about.html)
 - [Aviso legal](https://benamar.es/aviso-legal.html)
 - [Política de privacidad](https://benamar.es/privacidad.html)
 
